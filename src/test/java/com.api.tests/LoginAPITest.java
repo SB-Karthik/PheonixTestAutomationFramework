@@ -2,7 +2,11 @@ package com.api.tests;
 
 import com.api.pojo.UserCredentials;
 import static io.restassured.module.jsv.JsonSchemaValidator.*;
+
+import static com.api.utils.ConfigManager.*;
 import org.testng.annotations.Test;
+
+import java.io.IOException;
 
 import static io.restassured.http.ContentType.*;
 import static org.hamcrest.Matchers.*;
@@ -12,12 +16,12 @@ import static io.restassured.RestAssured.*;
 public class LoginAPITest {
 
     @Test
-    public void loginApiTest(){
+    public void loginApiTest() throws IOException {
 
         UserCredentials userCredentials = new UserCredentials("iamfd","password");
 
         given()
-                .baseUri("http://64.227.160.186:9000/v1")
+                .baseUri(getProperty("BASE_URI"))
                 .and()
                 .contentType(JSON)
                 .and()
