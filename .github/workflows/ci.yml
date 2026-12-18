@@ -5,7 +5,18 @@ on:
     branches: [ "main" ]
   pull_request:
     branches: [ "main" ]
+  schedule: # Set the CRON For Midnight IST -- UTC
+    - cron: "30 18 * * *"
 
+  workflow_dispatch:
+    inputs:
+      env:
+        description: "Environments"
+        type: choice
+        options: [dev, qa, uat]
+        default: qa
+        required: true
+        
 jobs:
   test:
 
@@ -22,7 +33,7 @@ jobs:
         cache: maven
         
     - name: Executing Test Automation Framework
-      run: mvn clean test -DsuiteXmlFile=testng.xml -Denv=qa
+      run: mvn clean test -DsuiteXmlFile=testng.xml -Denv="${{ github.event.inputs.env}}"
 
     - name: Upload a Build Artifact
       if: always()
