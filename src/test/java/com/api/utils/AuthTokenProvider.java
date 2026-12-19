@@ -2,6 +2,7 @@ package com.api.utils;
 
 import static com.api.constants.Role.*;
 
+import static com.api.utils.ConfigManager.*;
 import com.api.constants.Role;
 import com.api.pojo.UserCredentials;
 import static org.hamcrest.Matchers.*;
@@ -34,16 +35,13 @@ public class AuthTokenProvider {
         }
 
         String token = given()
-                .baseUri(ConfigManager.getProperty("BASE_URI"))
+                .spec(SpecUtil.requestSpec(userCredentials))
                 .and()
-                .contentType(JSON)
-                .accept(JSON)
-                .body(userCredentials)
         .when()
                 .post("login")
         .then()
                 .log().ifValidationFails()
-                .statusCode(200)
+                .spec(SpecUtil.responseSpec_OK())
                 .body("message",equalTo("Success"))
 
                 .extract().body().jsonPath().getString("data.token");

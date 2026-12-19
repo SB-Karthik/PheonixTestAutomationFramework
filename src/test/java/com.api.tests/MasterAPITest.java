@@ -2,15 +2,13 @@ package com.api.tests;
 
 import static io.restassured.RestAssured.*;
 
-import static com.api.utils.ConfigManager.*;
-
 import static com.api.constants.Role.*;
-import static com.api.utils.AuthTokenProvider.*;
 
-import static io.restassured.http.ContentType.*;
 import static org.hamcrest.Matchers.*;
 
 import static io.restassured.module.jsv.JsonSchemaValidator.*;
+
+import com.api.utils.SpecUtil;
 import org.testng.annotations.Test;
 
 import java.io.IOException;
@@ -20,20 +18,12 @@ public class MasterAPITest {
     @Test
     public void MasterAPITest() throws IOException {
         given()
-                .baseUri(getProperty("BASE_URI"))
-                .and()
-                .header("Authorization", getToken(FD))
-                .contentType(JSON)
-                .accept(JSON)
-                .log().uri()
-                .log().method()
-                .log().headers()
-                .when()
+                .spec(SpecUtil.requestSpecWithAuth(FD))
+            .when()
                 .post("master")
-                .then()
-                .statusCode(200)
+            .then()
+                .spec(SpecUtil.responseSpec_OK())
                 .body("message", equalTo("Success"))
-                .time(lessThan(2000L))
                 .body("data", notNullValue())
                 .body("data",hasKey("mst_oem"))
                 .body("data", hasKey("mst_model"))
@@ -50,17 +40,11 @@ public class MasterAPITest {
     @Test
     public void invalidTokenMasterAPITest() throws IOException {
         given()
-                .baseUri(getProperty("BASE_URI"))
-                .and()
-                .contentType(JSON)
-                .accept(JSON)
-                .log().uri()
-                .log().method()
-                .log().headers()
+                .spec(SpecUtil.requestSpec())
                 .when()
                 .post("master")
                 .then()
-                .statusCode(401);
+                .spec(SpecUtil.responseSpec_TEXT(401));
     }
 
 }
