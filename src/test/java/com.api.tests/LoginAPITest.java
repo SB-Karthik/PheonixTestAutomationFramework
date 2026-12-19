@@ -4,6 +4,8 @@ import com.api.pojo.UserCredentials;
 import static io.restassured.module.jsv.JsonSchemaValidator.*;
 
 import static com.api.utils.ConfigManager.*;
+
+import com.api.utils.SpecUtil;
 import org.testng.annotations.Test;
 
 import java.io.IOException;
@@ -21,24 +23,12 @@ public class LoginAPITest {
         UserCredentials userCredentials = new UserCredentials("iamfd","password");
 
         given()
-                .baseUri(getProperty("BASE_URI"))
+                .spec(SpecUtil.requestSpec(userCredentials))
                 .and()
-                .contentType(JSON)
-                .and()
-                .accept(JSON)
-                .and()
-                .body(userCredentials)
-                .log().uri()
-                .log().method()
-                .log().headers()
-                .log().body()
         .when()
                 .post("login")
             .then()
-                .log().all()
-                .statusCode(200)
-                .time(lessThan(1000L))
-                .and()
+                .spec(SpecUtil.responseSpec_OK())
                 .body("message",equalTo("Success"))
                 .and()
                 .body(matchesJsonSchemaInClasspath("response-schema/LoginResponseSchema.json"));
