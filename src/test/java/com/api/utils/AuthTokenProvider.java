@@ -45,9 +45,8 @@ public class AuthTokenProvider {
                 .log().ifValidationFails()
                 .statusCode(200)
                 .body("message",equalTo("Success"))
-                .extract()
-                .body()
-                .jsonPath().getString("data.token");
+
+                .extract().body().jsonPath().getString("data.token");
 
         return token;
     }

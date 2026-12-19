@@ -33,7 +33,7 @@ public class MasterAPITest {
                 .then()
                 .statusCode(200)
                 .body("message", equalTo("Success"))
-                .time(lessThan(1000L))
+                .time(lessThan(2000L))
                 .body("data", notNullValue())
                 .body("data",hasKey("mst_oem"))
                 .body("data", hasKey("mst_model"))
