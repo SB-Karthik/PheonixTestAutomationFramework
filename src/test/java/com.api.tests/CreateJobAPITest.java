@@ -4,6 +4,7 @@ import static io.restassured.RestAssured.*;
 
 import com.api.constants.Role;
 import com.api.request.model.*;
+import static com.api.utils.DateTimeUtil.*;
 import com.api.utils.SpecUtil;
 import io.restassured.module.jsv.JsonSchemaValidator;
 import static org.hamcrest.Matchers.*;
@@ -20,7 +21,7 @@ public class CreateJobAPITest {
     public void createJobAPITest() throws IOException {
         Customer customer = new Customer("Jatin","Sharama","928272819","","tetstsu@gmail.com","");
         CustomerAddress customerAddress = new CustomerAddress("K 201","Sujatha","Brindavan","InOrbit","mumbai","433301","India","Maharashtra");
-        CustomerProduct customerProduct = new CustomerProduct("2026-08-31T18:30:00.000Z","107405703739447","107405703739447","107405703739447","2026-08-31T18:30:00.000Z",1,1);
+        CustomerProduct customerProduct = new CustomerProduct(getTimeWithDaysAgo(10),"107405703739446","107405703739446","107405703739446",getTimeWithDaysAgo(10),1,1);
         Problems problems = new Problems(1,"Battery Issue");
         List<Problems> problemsList = new ArrayList<Problems>();
         problemsList.add(problems);
