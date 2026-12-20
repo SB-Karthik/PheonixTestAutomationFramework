@@ -3,7 +3,7 @@ package com.api.tests;
 import static io.restassured.RestAssured.*;
 
 import com.api.constants.Role;
-import com.api.pojo.*;
+import com.api.request.model.*;
 import com.api.utils.SpecUtil;
 import io.restassured.module.jsv.JsonSchemaValidator;
 import static org.hamcrest.Matchers.*;

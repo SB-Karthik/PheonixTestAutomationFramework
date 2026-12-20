@@ -2,7 +2,6 @@ package com.api.utils;
 
 
 import com.api.constants.Role;
-import com.api.pojo.UserCredentials;
 import io.restassured.builder.RequestSpecBuilder;
 import io.restassured.builder.ResponseSpecBuilder;
 import io.restassured.filter.log.LogDetail;

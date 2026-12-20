@@ -2,12 +2,9 @@ package com.api.utils;
 
 import static com.api.constants.Role.*;
 
-import static com.api.utils.ConfigManager.*;
 import com.api.constants.Role;
-import com.api.pojo.UserCredentials;
+import com.api.request.model.UserCredentials;
 import static org.hamcrest.Matchers.*;
-
-import static io.restassured.http.ContentType.*;
 
 import java.io.IOException;
 
