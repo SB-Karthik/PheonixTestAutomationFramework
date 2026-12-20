@@ -1,16 +1,13 @@
 package com.api.tests;
 
-import com.api.pojo.UserCredentials;
+import com.api.request.model.UserCredentials;
 import static io.restassured.module.jsv.JsonSchemaValidator.*;
-
-import static com.api.utils.ConfigManager.*;
 
 import com.api.utils.SpecUtil;
 import org.testng.annotations.Test;
 
 import java.io.IOException;
 
-import static io.restassured.http.ContentType.*;
 import static org.hamcrest.Matchers.*;
 
 import static io.restassured.RestAssured.*;
