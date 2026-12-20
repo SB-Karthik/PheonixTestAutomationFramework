@@ -8,21 +8,21 @@ import static org.hamcrest.Matchers.*;
 
 import static io.restassured.module.jsv.JsonSchemaValidator.*;
 
-import com.api.utils.SpecUtil;
+import static com.api.utils.SpecUtil.*;
 import org.testng.annotations.Test;
 
 import java.io.IOException;
 
 public class MasterAPITest {
 
-    @Test
+    @Test(description = " Verifying the Master api is giving correct response", groups = {"api","smoke","regression"})
     public void MasterAPITest() throws IOException {
         given()
-                .spec(SpecUtil.requestSpecWithAuth(FD))
+                .spec(requestSpecWithAuth(FD))
             .when()
                 .post("master")
             .then()
-                .spec(SpecUtil.responseSpec_OK())
+                .spec(responseSpec_OK())
                 .body("message", equalTo("Success"))
                 .body("data", notNullValue())
                 .body("data",hasKey("mst_oem"))
@@ -37,14 +37,14 @@ public class MasterAPITest {
                 ;
     }
 
-    @Test
+    @Test(description = " Verifying the Master api is giving correct status code for invalid token", groups = {"api","negative","smoke","regression"})
     public void invalidTokenMasterAPITest() throws IOException {
         given()
-                .spec(SpecUtil.requestSpec())
+                .spec(requestSpec())
                 .when()
                 .post("master")
                 .then()
-                .spec(SpecUtil.responseSpec_TEXT(401));
+                .spec(responseSpec_TEXT(401));
     }
 
 }
