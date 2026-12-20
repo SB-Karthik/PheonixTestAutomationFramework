@@ -7,21 +7,21 @@ import static com.api.constants.Role.*;
 import static io.restassured.module.jsv.JsonSchemaValidator.*;
 import static org.hamcrest.Matchers.*;
 
-import com.api.utils.SpecUtil;
+import static com.api.utils.SpecUtil.*;
 import org.testng.annotations.Test;
 
 import java.io.IOException;
 
 public class CountAPITest {
 
-    @Test
+    @Test(description = " Verifying the Count api is giving correct response", groups = {"api","smoke","regression"})
     public void verifyCountAPIResponse() throws IOException {
         given()
-                .spec(SpecUtil.requestSpecWithAuth(FD))
+                .spec(requestSpecWithAuth(FD))
                 .when()
                 .get("/dashboard/count")
                 .then()
-                .spec(SpecUtil.responseSpec_OK())
+                .spec(responseSpec_OK())
                 .body("message", equalTo("Success"))
                 .body("data", notNullValue())
                 .body("data.size()", equalTo(3))
@@ -31,13 +31,13 @@ public class CountAPITest {
                 .body("data.key", containsInAnyOrder("pending_for_delivery","created_today","pending_fst_assignment"));
     }
 
-    @Test
+    @Test(description = " Verifying the Count api is giving correct status code for invalid token", groups = {"api","negative","smoke","regression"})
     public void countAPITest_MissingAuthToken() throws IOException {
         given()
-                .spec(SpecUtil.requestSpec())
+                .spec(requestSpec())
                 .when()
                 .get("/dashboard/count")
                 .then()
-                .spec(SpecUtil.responseSpec_TEXT(401));
+                .spec(responseSpec_TEXT(401));
     }
 }
