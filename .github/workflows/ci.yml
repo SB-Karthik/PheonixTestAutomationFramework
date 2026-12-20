@@ -1,4 +1,3 @@
-
 name: Phoenix Test Automation Workflow
 
 on:
@@ -32,10 +31,6 @@ jobs:
   test:
     runs-on: ubuntu-latest
 
-    env:
-      TEST_ENV: ${{ inputs.env || 'qa' }}
-      TEST_SUITE: ${{ inputs.suiteXmlFile || 'testng.xml' }}
-
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -47,11 +42,17 @@ jobs:
           distribution: 'temurin'
           cache: maven
 
+      - name: Default Values for Execution
+        id: default
+        run: |
+          echo "suiteXmlFile=${{ github.event.inputs.suiteXmlFile || 'testng.xml' }}" >> $GITHUB_OUTPUT
+          echo "env=${{ github.event.inputs.env || 'qa' }}" >> $GITHUB_OUTPUT
+
       - name: Execute Test Automation Framework
         run: |
           mvn clean test \
-            -DsuiteXmlFile="$TEST_SUITE" \
-            -Denv="$TEST_ENV"
+            -DsuiteXmlFile="${{ steps.default.outputs.suiteXmlFile }}" \
+            -Denv="${{ steps.default.outputs.env }}"
 
       - name: Upload Surefire Reports
         if: always()
