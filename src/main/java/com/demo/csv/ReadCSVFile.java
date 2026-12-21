@@ -15,7 +15,7 @@ public class ReadCSVFile {
 
         InputStream input = Thread.currentThread().getContextClassLoader().getResourceAsStream("testData/LoginCreds.csv");
         if (input == null){
-            System.out.println("CSV file Can't find");
+            System.out.println("CSV file not found");
         }
         else {
             InputStreamReader isr = new InputStreamReader(input);
