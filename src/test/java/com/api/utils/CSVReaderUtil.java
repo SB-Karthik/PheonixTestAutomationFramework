@@ -1,5 +1,6 @@
-package com.demo.csv;
+package com.api.utils;
 
+import com.demo.csv.UserBean;
 import com.opencsv.CSVReader;
 import com.opencsv.bean.CsvToBean;
 import com.opencsv.bean.CsvToBeanBuilder;
@@ -10,11 +11,14 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.util.List;
 
+public class CSVReaderUtil {
 
-public class ReadCSVFileMapToPOJO {
-    public static void main(String[] args) throws IOException, CsvException {
+    private CSVReaderUtil(){
 
-        InputStream input = Thread.currentThread().getContextClassLoader().getResourceAsStream("testData/LoginCreds.csv");
+    }
+    public static void loadCSV(String pathCSVFile) {
+
+        InputStream input = Thread.currentThread().getContextClassLoader().getResourceAsStream(pathCSVFile);
         if (input == null){
             System.out.println("CSV file not found");
         }
@@ -29,9 +33,6 @@ public class ReadCSVFileMapToPOJO {
 
             List<UserBean> userList = csvToBean.parse();
             System.out.println(userList);
-            }
+        }
     }
-
 }
-
-
