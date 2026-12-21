@@ -2,19 +2,14 @@ package com.demo.csv;
 
 import com.opencsv.bean.CsvBindByName;
 
-public class UserPOJO {
+public class UserBean {
     @CsvBindByName(column = "username")
     private String username;
     @CsvBindByName(column = "password")
     private String password;
 
-    public UserPOJO(){
+    public UserBean(){
 
-    }
-
-    public UserPOJO(String username, String password) {
-        this.username = username;
-        this.password = password;
     }
 
     public String getUsername() {
@@ -36,7 +31,7 @@ public class UserPOJO {
 
     @Override
     public String toString() {
-        return "UserPOJO{" +
+        return "UserBean{" +
                 "username='" + username + '\'' +
                 ", password='" + password + '\'' +
                 '}';
