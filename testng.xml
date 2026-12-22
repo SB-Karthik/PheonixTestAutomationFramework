@@ -5,11 +5,11 @@
 
     <test name="Inwarranty Flow">
         <classes>
-            <class name="com.api.tests.LoginAPITest"/>
-            <class name="com.api.tests.UserDetailsAPITest"/>
-            <class name="com.api.tests.CountAPITest"/>
-            <class name="com.api.tests.MasterAPITest"/>
-            <class name="com.api.tests.CreateJobAPITest"/>
+            <class name="api.tests.LoginAPITest"/>
+            <class name="api.tests.UserDetailsAPITest"/>
+            <class name="api.tests.CountAPITest"/>
+            <class name="api.tests.MasterAPITest"/>
+            <class name="api.tests.CreateJobAPITest"/>
         </classes>
     </test>
 </suite>

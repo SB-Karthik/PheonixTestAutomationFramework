@@ -1,4 +1,4 @@
-package com.api.tests;
+package api.tests;
 
 
 import static com.api.constants.Role.*;

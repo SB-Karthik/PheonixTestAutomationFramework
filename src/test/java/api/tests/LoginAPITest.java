@@ -1,4 +1,4 @@
-package com.api.tests;
+package api.tests;
 
 import com.api.request.model.UserCredentials;
 import static io.restassured.module.jsv.JsonSchemaValidator.*;

@@ -1,14 +1,13 @@
 package com.api.utils;
 
-import com.demo.csv.UserBean;
+import com.dataproviders.api.bean.UserBean;
 import com.opencsv.CSVReader;
 import com.opencsv.bean.CsvToBean;
 import com.opencsv.bean.CsvToBeanBuilder;
-import com.opencsv.exceptions.CsvException;
 
-import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.util.Iterator;
 import java.util.List;
 
 public class CSVReaderUtil {
@@ -16,13 +15,10 @@ public class CSVReaderUtil {
     private CSVReaderUtil(){
 
     }
-    public static void loadCSV(String pathCSVFile) {
+    public static Iterator<UserBean> loadCSV(String pathCSVFile) {
 
         InputStream input = Thread.currentThread().getContextClassLoader().getResourceAsStream(pathCSVFile);
-        if (input == null){
-            System.out.println("CSV file not found");
-        }
-        else {
+
             InputStreamReader isr = new InputStreamReader(input);
             CSVReader csvReader = new CSVReader(isr);
 
@@ -32,7 +28,6 @@ public class CSVReaderUtil {
                     .build();
 
             List<UserBean> userList = csvToBean.parse();
-            System.out.println(userList);
-        }
+            return userList.iterator();
     }
 }

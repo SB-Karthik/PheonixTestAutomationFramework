@@ -1,4 +1,4 @@
-package com.api.tests;
+package api.tests;
 
 import static io.restassured.RestAssured.*;
 
