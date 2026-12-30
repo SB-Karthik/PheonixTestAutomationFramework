@@ -41,9 +41,9 @@ public class DataProviderUtils {
         return payloadList.iterator();
     }
 
-    @DataProvider(name = "createJobFakerDataProvider", parallel = false)
+    @DataProvider(name = "createJobFakerDataProvider", parallel = true)
     public static Iterator<CreateJobPayload> createJobFakerDataProvider(){
-        Iterator<CreateJobPayload> payloadIterator = FakerDataGenerator.generateFakerCreateJobData(5);
+        Iterator<CreateJobPayload> payloadIterator = FakerDataGenerator.generateFakerCreateJobData(10);
         return payloadIterator;
     }
 
