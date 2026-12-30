@@ -85,12 +85,20 @@ public class FakerDataGenerator {
     }
 
     private static List<Problems> generateFakeProblrmList() {
-        String fakeRemark = faker.lorem().sentence(3);
-        int randomIndex = RANDOM.nextInt(VALID_PROBLEM_ID.length) ;
-        Problems problems = new Problems(VALID_PROBLEM_ID[randomIndex], fakeRemark);
-
+        int count = RANDOM.nextInt(3)+1;
+        int randomIndex;
+        String fakeRemark;
         List<Problems> problemsList = new ArrayList<Problems>();
-        problemsList.add(problems);
+        Problems problems;
+
+        for (int i = 1; i <= count ; i++) {
+            fakeRemark = faker.lorem().sentence(3);
+            randomIndex = RANDOM.nextInt(VALID_PROBLEM_ID.length);
+            problems = new Problems(VALID_PROBLEM_ID[randomIndex], fakeRemark);
+            problemsList.add(problems);
+
+        }
+
         return problemsList;
     }
 

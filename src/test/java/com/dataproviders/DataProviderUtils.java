@@ -43,7 +43,9 @@ public class DataProviderUtils {
 
     @DataProvider(name = "createJobFakerDataProvider", parallel = true)
     public static Iterator<CreateJobPayload> createJobFakerDataProvider(){
-        Iterator<CreateJobPayload> payloadIterator = FakerDataGenerator.generateFakerCreateJobData(10);
+        String fakerCount = System.getProperty("fakerCount","5");
+        int fakerCountInt = Integer.parseInt(fakerCount);
+        Iterator<CreateJobPayload> payloadIterator = FakerDataGenerator.generateFakerCreateJobData(fakerCountInt);
         return payloadIterator;
     }
 

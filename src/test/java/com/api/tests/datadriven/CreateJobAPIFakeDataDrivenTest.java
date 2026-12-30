@@ -16,7 +16,7 @@ import static org.hamcrest.Matchers.startsWith;
 public class CreateJobAPIFakeDataDrivenTest {
 
 
-    @Test(description = " Verifying the Create job api is able to create Inwarranty job", groups = {"api","datadriven","regression"},
+    @Test(description = " Verifying the Create job api is able to create Inwarranty job", groups = {"api","datadriven","regression","faker"},
     dataProviderClass = com.dataproviders.DataProviderUtils.class,
     dataProvider = "createJobFakerDataProvider")
     public void createJobAPITest(CreateJobPayload createJobPayload) throws IOException {
