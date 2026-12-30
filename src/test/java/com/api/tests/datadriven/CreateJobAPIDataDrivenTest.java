@@ -20,9 +20,6 @@ import static org.hamcrest.Matchers.startsWith;
 
 public class CreateJobAPIDataDrivenTest {
 
-    CreateJobPayload createJobPayload;
-
-
 
     @Test(description = " Verifying the Create job api is able to create Inwarranty job", groups = {"api","datadriven","regression"},
     dataProviderClass = com.dataproviders.DataProviderUtils.class,
