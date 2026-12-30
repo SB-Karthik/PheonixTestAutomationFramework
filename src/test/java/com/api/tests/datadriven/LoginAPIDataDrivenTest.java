@@ -1,9 +1,7 @@
-package api.tests.datadriven;
+package com.api.tests.datadriven;
 
-import com.api.request.model.UserCredentials;
 import com.api.utils.SpecUtil;
 import com.dataproviders.api.bean.UserBean;
-import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
 import java.io.IOException;
@@ -19,19 +17,22 @@ public class LoginAPIDataDrivenTest {
             groups = {"api","datadriven","regression"},
             dataProviderClass = com.dataproviders.DataProviderUtils.class,
             dataProvider = "LoginAPIDataProvider")
-    public void loginApiTest(UserBean userBean) throws IOException {
+    public void loginApiTest(UserBean userBean){
 
-
-        given()
-                .spec(SpecUtil.requestSpec(userBean))
-                .and()
-        .when()
-                .post("login")
-            .then()
-                .spec(SpecUtil.responseSpec_OK())
-                .body("message",equalTo("Success"))
-                .and()
-                .body(matchesJsonSchemaInClasspath("response-schema/LoginResponseSchema.json"));
+        try {
+            given()
+                    .spec(SpecUtil.requestSpec(userBean))
+                    .and()
+            .when()
+                    .post("login")
+                .then()
+                    .spec(SpecUtil.responseSpec_OK())
+                    .body("message",equalTo("Success"))
+                    .and()
+                    .body(matchesJsonSchemaInClasspath("response-schema/LoginResponseSchema.json"));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
 
     }
 }
