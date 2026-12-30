@@ -1,14 +1,13 @@
 package com.api.utils;
 
-import com.demo.csv.UserBean;
+import com.dataproviders.api.bean.UserBean;
 import com.opencsv.CSVReader;
 import com.opencsv.bean.CsvToBean;
 import com.opencsv.bean.CsvToBeanBuilder;
-import com.opencsv.exceptions.CsvException;
 
-import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.util.Iterator;
 import java.util.List;
 
 public class CSVReaderUtil {
@@ -16,23 +15,19 @@ public class CSVReaderUtil {
     private CSVReaderUtil(){
 
     }
-    public static void loadCSV(String pathCSVFile) {
+    public static <T> Iterator<T> loadCSV(String pathCSVFile, Class<T> bean) {
 
-        InputStream input = Thread.currentThread().getContextClassLoader().getResourceAsStream(pathCSVFile);
-        if (input == null){
-            System.out.println("CSV file not found");
-        }
-        else {
-            InputStreamReader isr = new InputStreamReader(input);
+        InputStream is = Thread.currentThread().getContextClassLoader().getResourceAsStream(pathCSVFile);
+
+            InputStreamReader isr = new InputStreamReader(is);
             CSVReader csvReader = new CSVReader(isr);
 
-            CsvToBean<UserBean> csvToBean = new CsvToBeanBuilder<UserBean>(csvReader)
-                    .withType(UserBean.class)
+            CsvToBean<T> csvToBean = new CsvToBeanBuilder<T>(csvReader)
+                    .withType(bean)
                     .withIgnoreEmptyLine(true)
                     .build();
 
-            List<UserBean> userList = csvToBean.parse();
-            System.out.println(userList);
-        }
+            List<T> list = csvToBean.parse();
+            return list.iterator();
     }
 }
