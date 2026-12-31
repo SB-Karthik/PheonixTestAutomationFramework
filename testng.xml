@@ -11,6 +11,7 @@
             <class name="com.api.tests.MasterAPITest"/>
 <!--            <class name="com.api.tests.CreateJobAPITest"/>-->
             <class name="com.api.tests.datadriven.CreateJobAPIFakeDataDrivenTest"/>
+            <class name="com.api.tests.datadriven.LoginAPIJSONDataDrivenTest"/>
         </classes>
     </test>
 </suite>
