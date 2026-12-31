@@ -20,11 +20,8 @@ import static org.hamcrest.Matchers.startsWith;
 
 public class CreateJobAPIDataDrivenTest {
 
-    CreateJobPayload createJobPayload;
 
-
-
-    @Test(description = " Verifying the Create job api is able to create Inwarranty job", groups = {"api","datadriven","regression"},
+    @Test(description = " Verifying the Create job api is able to create Inwarranty job", groups = {"api","datadriven","regression","csv"},
     dataProviderClass = com.dataproviders.DataProviderUtils.class,
     dataProvider = "createJobAPIDataProvider")
     public void createJobAPITest(CreateJobPayload createJobPayload) throws IOException {

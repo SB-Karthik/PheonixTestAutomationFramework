@@ -3,6 +3,7 @@ package com.dataproviders;
 import com.api.request.model.CreateJobPayload;
 import com.api.utils.CSVReaderUtil;
 import com.api.utils.CreateJobBeanMapper;
+import com.api.utils.FakerDataGenerator;
 import com.dataproviders.api.bean.CreateJobBean;
 import com.dataproviders.api.bean.UserBean;
 import org.testng.annotations.DataProvider;
@@ -28,7 +29,7 @@ public class DataProviderUtils {
     public static Iterator<CreateJobPayload> createJobDataProvider(){
         Iterator<CreateJobBean> createJobBeanIterator = CSVReaderUtil.loadCSV("testData/CreateJobData.csv", CreateJobBean.class);
 
-        List<CreateJobPayload> payloadList = new ArrayList<CreateJobPayload>();
+        List<CreateJobPayload> payloadList = new ArrayList <CreateJobPayload>();
 
         CreateJobBean tempBean;
         CreateJobPayload tempPayload;
@@ -38,6 +39,14 @@ public class DataProviderUtils {
             payloadList.add(tempPayload);
         }
         return payloadList.iterator();
+    }
+
+    @DataProvider(name = "createJobFakerDataProvider", parallel = true)
+    public static Iterator<CreateJobPayload> createJobFakerDataProvider(){
+        String fakerCount = System.getProperty("fakerCount","5");
+        int fakerCountInt = Integer.parseInt(fakerCount);
+        Iterator<CreateJobPayload> payloadIterator = FakerDataGenerator.generateFakerCreateJobData(fakerCountInt);
+        return payloadIterator;
     }
 
 
